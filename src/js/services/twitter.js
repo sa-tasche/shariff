@@ -3,7 +3,7 @@
 var url = require('url')
 
 // abbreviate at last blank before length and add "\u2026" (horizontal ellipsis)
-var abbreviateText = function(text, length) {
+var abbreviateText = function (text, length) {
   var div = document.createElement('div')
   var node = document.createTextNode(text)
   div.appendChild(node)
@@ -12,66 +12,74 @@ var abbreviateText = function(text, length) {
     return text
   }
 
-  var lastWhitespaceIndex = abbreviated.substring(0, length - 1).lastIndexOf(' ')
+  var lastWhitespaceIndex = abbreviated
+    .substring(0, length - 1)
+    .lastIndexOf(' ')
   abbreviated = abbreviated.substring(0, lastWhitespaceIndex) + '\u2026'
 
   return abbreviated
 }
 
-module.exports = function(shariff) {
+module.exports = function (shariff) {
   var shareUrl = url.parse('https://twitter.com/intent/tweet', true)
 
   var title = shariff.getTitle()
 
-  // 120 is the max character count left after twitters automatic url shortening with t.co
-  shareUrl.query.text = abbreviateText(title, 120)
   shareUrl.query.url = shariff.getURL()
   if (shariff.options.twitterVia !== null) {
     shareUrl.query.via = shariff.options.twitterVia
   }
+  // From Twitters documentation (May 2021):
+  // The length of your passed Tweet text should not exceed 280 characters
+  // when combined with any passed hashtags, via, or url parameters.
+  var remainingTextLength =
+    280 - (shareUrl.query.via || '').length - (shareUrl.query.url || '').length
+  shareUrl.query.text = abbreviateText(title, remainingTextLength)
+
   delete shareUrl.search
 
   return {
     popup: true,
     shareText: {
-      'en': 'tweet',
-      'ja': 'のつぶやき',
-      'ko': '짹짹',
-      'ru': 'твит',
-      'sr': 'твеет',
-      'zh': '鸣叫'
+      de: 'posten',
+      en: 'post',
+      ja: '投稿',
+      ko: '게시물',
+      ru: 'Посты',
+      sr: 'pošta',
+      zh: '职位',
     },
     name: 'twitter',
-    faPrefix: 'fab',
-    faName: 'fa-twitter',
+    faPrefix: 'fab fa-brands',
+    faName: 'fa-x-twitter',
     title: {
-      'bg': 'Сподели в Twitter',
-      'cs': 'Sdílet na Twiiteru',
-      'da': 'Del på Twitter',
-      'de': 'Bei Twitter teilen',
-      'en': 'Share on Twitter',
-      'es': 'Compartir en Twitter',
-      'fi': 'Jaa Twitterissä',
-      'fr': 'Partager sur Twitter',
-      'hr': 'Podijelite na Twitteru',
-      'hu': 'Megosztás Twitteren',
-      'it': 'Condividi su Twitter',
-      'ja': 'ツイッター上で共有',
-      'ko': '트위터에서 공유하기',
-      'nl': 'Delen op Twitter',
-      'no': 'Del på Twitter',
-      'pl': 'Udostępnij na Twitterze',
-      'pt': 'Compartilhar no Twitter',
-      'ro': 'Partajează pe Twitter',
-      'ru': 'Поделиться на Twitter',
-      'sk': 'Zdieľať na Twitteri',
-      'sl': 'Deli na Twitterju',
-      'sr': 'Podeli na Twitter-u',
-      'sv': 'Dela på Twitter',
-      'tr': 'Twitter\'da paylaş',
-      'zh': '在Twitter上分享'
+      bg: 'Сподели в X',
+      cs: 'Sdílet na X',
+      da: 'Del på X',
+      de: 'Bei X teilen',
+      en: 'Share on X',
+      es: 'Compartir en X',
+      fi: 'Jaa X',
+      fr: 'Partager sur X',
+      hr: 'Podijelite na X',
+      hu: 'Megosztás X',
+      it: 'Condividi su X',
+      ja: 'Xで共有する',
+      ko: 'X에서 공유',
+      nl: 'Delen op X',
+      no: 'Del på X',
+      pl: 'Udostępnij na X',
+      pt: 'Compartilhar no X',
+      ro: 'Partajează pe X',
+      ru: 'Поделиться на X',
+      sk: 'Zdieľať na X',
+      sl: 'Deli na X',
+      sr: 'Podeli na X-u',
+      sv: 'Dela på X',
+      tr: "X'da paylaş",
+      zh: '在X上分享',
     },
     // shareUrl: 'https://twitter.com/intent/tweet?text='+ shariff.getShareText() + '&url=' + url
-    shareUrl: url.format(shareUrl) + shariff.getReferrerTrack()
+    shareUrl: url.format(shareUrl) + shariff.getReferrerTrack(),
   }
 }

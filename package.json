@@ -1,13 +1,14 @@
 {
   "name": "shariff",
-  "version": "3.2.1",
+  "version": "3.3.1",
   "description": "Shariff enables website users to share their favorite content without compromising their privacy.",
   "main": "src/js/shariff.js",
   "scripts": {
     "dev": "webpack-dev-server --hot --inline --port 3000 --content-base demo --entry app=./demo/app.js",
     "test": "eslint src && karma start --single-run",
     "build": "rm -fr dist && webpack -p",
-    "build_zip": "7z a -tzip $BASE_NAME.zip ./dist/* && 7z a -ttar $BASE_NAME.tar ./dist/* && 7z a $BASE_NAME.tar.gz $BASE_NAME.tar"
+    "build_zip": "7z a -tzip $BASE_NAME.zip ./dist/* && 7z a -ttar $BASE_NAME.tar ./dist/* && 7z a $BASE_NAME.tar.gz $BASE_NAME.tar",
+    "prepare": "husky install"
   },
   "repository": {
     "type": "git",
@@ -36,11 +37,11 @@
     }
   ],
   "dependencies": {
-    "@fortawesome/fontawesome-free": "^5.8.2",
+    "@fortawesome/fontawesome-free": "^6.6.0",
     "jquery": "^3.4.1"
   },
   "publishConfig": {
-    "registry": "http://registry.npmjs.org"
+    "registry": "https://registry.npmjs.org"
   },
   "homepage": "https://github.com/heiseonline/shariff",
   "devDependencies": {
@@ -59,14 +60,16 @@
     "extract-text-webpack-plugin": "^3.0.2",
     "file-loader": "^1.1.11",
     "karma": "^6.3.16",
+    "husky": ">=6",
     "karma-chrome-launcher": "^2.2.0",
     "karma-mocha": "^2.0.1",
     "karma-mocha-reporter": "^2.2.5",
     "karma-phantomjs-launcher": "^1.0.4",
     "karma-webpack": "^5.0.1",
     "less": "^3.9.0",
-    "less-loader": "^4.1.0",
+    "less-loader": "^4.1.0
     "mocha": "^10.4.0",
+    "lint-staged": ">=10",
     "postcss-loader": "^2.1.6",
     "style-loader": "^0.23.1",
     "url-loader": "^1.1.2",
@@ -81,5 +84,8 @@
     "social buttons",
     "shariff"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "lint-staged": {
+    "*.js": "eslint --cache --fix"
+  }
 }
